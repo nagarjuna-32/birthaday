@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sister 🎂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      color: #fff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card {
+      width: min(950px, 95%);
+      padding: 40px 24px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      animation: popIn 1.3s ease;
+      z-index: 5;
+    }
+
+    .photo-frame {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 24px;
+      border-radius: 75%;
+      padding: 8px;
+      background: linear-gradient(45deg, #fff, #ffd700, #ff69b4, #fff);
+      animation: glow 2s infinite alternate;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 5rem);
+      text-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      margin-bottom: 12px;
+    }
+
+    .name {
+      color: #fff7a8;
+    }
+
+    .typing {
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      min-height: 42px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      color: #fff;
+    }
+
+    .message {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      background: rgba(255,255,255,0.16);
+      padding: 22px;
+      border-radius: 22px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ff4f91;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-5px) scale(1.05);
+      background: #fff7a8;
+    }
+
+    section {
+      padding: 70px 18px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      margin-bottom: 35px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .greetings-grid, .gift-grid, .gallery-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: 0.35s;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) rotate(1deg);
+      background: rgba(255,255,255,0.3);
+    }
+
+    .card .emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: #fff7a8;
+    }
+
+    .card p {
+      line-height: 1.6;
+    }
+
+    .gift-box {
+      font-size: 4rem;
+      cursor: pointer;
+      animation: bounce 1.8s infinite;
+    }
+
+    .gift-message {
+      display: none;
+      margin-top: 15px;
+      background: rgba(255,255,255,0.2);
+      padding: 14px;
+      border-radius: 15px;
+      font-weight: 600;
+    }
+
+    .gallery-card {
+      height: 260px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.14);
+    }
+
+    .gallery-card span {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.65));
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .final-wish {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255,255,255,0.22);
+      padding: 35px 20px;
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .final-wish h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff7a8;
+      margin-bottom: 15px;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear forwards;
+      z-index: 999;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      background: rgba(0,0,0,0.15);
+      font-weight: 600;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.75) translateY(40px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #fff; }
+      to { box-shadow: 0 0 35px #ffd700, 0 0 55px #ff69b4; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .glass-card { padding: 30px 16px; }
+      .photo-frame { width: 150px; height: 150px; }
+      .message { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="floatingArea"></div>
+
+  <main class="hero">
+    <div class="glass-card">
+      <div class="photo-frame">
+        <!-- Replace sister-photo.jpg with your sister image file name -->
+        <img src="ni.jpg" alt="Sister Photo" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80'" />
+      </div>
+
+      <h1>Happy Birthday <span class="name">Nithya</span> 🥳</h1>
+      <div class="typing" id="typingText"></div>
+
+      <p class="message">
+        Dear sister, today is your special day! May your life be filled with happiness,
+        success, love, smiles, surprises and beautiful memories. You are not just my sister,
+        you are my best friend, my support and one of the most precious gifts in my life. 💖
+      </p>
+
+      <div class="btn-row">
+        <button onclick="launchConfetti()">Celebrate 🎉</button>
+        <button onclick="playBirthdaySong()">Play Wish 🎵</button>
+        <button onclick="scrollToGifts()">Open Gifts 🎁</button>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <h2 class="section-title">Sweet Greetings 💌</h2>
+    <div class="greetings-grid">
+      <div class="card">
+        <span class="emoji">🌸</span>
+        <h3>Beautiful Soul</h3>
+        <p>May your heart always bloom like flowers and your smile shine brighter every day.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">✨</span>
+        <h3>Dream Big</h3>
+        <p>May all your dreams become true and every step bring you closer to success.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">💖</span>
+        <h3>Lots of Love</h3>
+        <p>You deserve all the love, happiness and magic this world can give.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🎂</span>
+        <h3>Special Day</h3>
+        <p>May this birthday be filled with cake, laughter, gifts and unforgettable moments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gifts">
+    <h2 class="section-title">Tap the Gifts 🎁</h2>
+    <div class="gift-grid">
+      <div class="card">
+        <div class="gift-box" onclick="openGift(this)">🎁</div>
+        <div class="gift-message">Surprise! You are the queen of today 👑</div>
+      </div>
+      <div class="card">
+        <div class="gift-box" onclick="openGift(this)">🎀</div>
+        <div class="gift-message">A box full of happiness and smiles for you 😍</div>
+      </div>
+      <div class="card">
+        <div class="gift-box" onclick="openGift(this)">💝</div>
+        <div class="gift-message">Unlimited love from your brother 💖</div>
+      </div>
+      <div class="card">
+        <div class="gift-box" onclick="openGift(this)">🌟</div>
+        <div class="gift-message">May your future shine like a star ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Simple Image Library 📸</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80" alt="Birthday Cake" />
+        <span>Birthday Cake 🎂</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80" alt="Balloons" />
+        <span>Colorful Balloons 🎈</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80" alt="Gifts" />
+        <span>Lovely Gifts 🎁</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80" alt="Party" />
+        <span>Birthday Party 🥳</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="final-wish">
+      <h2>Once Again, Happy Birthday Nithya! 🎉</h2>
+      <p>
+        May your 20th birthday bring you endless joy, beautiful surprises, amazing memories,
+        and a future full of success. Keep smiling always! 💐💖
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Made with love for my sister Nithya 💝
+  </footer>
+
+  <script>
+    const typingText = document.getElementById('typingText');
+    const lines = [
+      'Wishing you a magical birthday 🎂',
+      'You are the best sister ever 💖',
+      'May your life be full of happiness ✨',
+      'Enjoy your special day, Nithya 🥳'
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const currentLine = lines[lineIndex];
+
+      if (!deleting) {
+        typingText.textContent = currentLine.substring(0, charIndex++);
+        if (charIndex > currentLine.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1400);
+          return;
+        }
+      } else {
+        typingText.textContent = currentLine.substring(0, charIndex--);
+        if (charIndex < 0) {
+          deleting = false;
+          lineIndex = (lineIndex + 1) % lines.length;
+        }
+      }
+      setTimeout(typeEffect, deleting ? 45 : 85);
+    }
+
+    typeEffect();
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.background = randomColor();
+        confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ['#ff4f91', '#ffd700', '#ffffff', '#7cffcb', '#8ec5ff', '#ff9a9e'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function openGift(gift) {
+      const message = gift.nextElementSibling;
+      gift.textContent = '💖';
+      message.style.display = 'block';
+      launchConfetti();
+    }
+
+    function scrollToGifts() {
+      document.getElementById('gifts').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function playBirthdaySong() {
+      const wish = new SpeechSynthesisUtterance('Happy Birthday Nithya. May your life be filled with happiness, love and success. Enjoy your special day.');
+      wish.rate = 0.9;
+      wish.pitch = 1.2;
+      speechSynthesis.speak(wish);
+      launchConfetti();
+    }
+
+    const floatingArea = document.getElementById('floatingArea');
+    const floatingItems = ['🎈', '🎂', '💖', '✨', '🎁', '🌸', '🥳'];
+
+    function createFloatingEmoji() {
+      const emoji = document.createElement('div');
+      emoji.className = 'floating';
+      emoji.textContent = floatingItems[Math.floor(Math.random() * floatingItems.length)];
+      emoji.style.left = Math.random() * 100 + 'vw';
+      emoji.style.animationDuration = Math.random() * 5 + 6 + 's';
+      emoji.style.fontSize = Math.random() * 20 + 24 + 'px';
+      floatingArea.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 11000);
+    }
+
+    setInterval(createFloatingEmoji, 700);
+    window.onload = function () {
+      launchConfetti();
+
+      // Keep celebrating automatically when website opens
+      setTimeout(launchConfetti, 900);
+      setTimeout(launchConfetti, 1800);
+      setTimeout(launchConfetti, 3000);
+
+      // Auto birthday voice wish after page opens
+      setTimeout(() => {
+        const autoWish = new SpeechSynthesisUtterance('Happy Birthday Nithya. Wishing you a beautiful day full of happiness, love, gifts and celebration.');
+        autoWish.rate = 0.9;
+        autoWish.pitch = 1.2;
+        speechSynthesis.speak(autoWish);
+      }, 1200);
+    };
+  </script>
+</body>
+</html>
